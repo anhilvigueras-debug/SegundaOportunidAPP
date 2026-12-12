@@ -47,12 +47,17 @@ Route::view('/donaciones', 'transacciones.donaciones')->name('donaciones');
 
 // Diego (Reportes y Admin)
 Route::middleware(['auth'])->group(function () {
-    Route::get('/reporte/{publicacion_id?}', [\App\Http\Controllers\ReporteController::class, 'create'])->name('reporte');
-    Route::post('/reportes', [\App\Http\Controllers\ReporteController::class, 'store'])->name('reportes.store');
+    // Rutas de usuario para crear y guardar reportes
+    Route::get('/reportes/crear/{publicacion_id?}', [ReporteController::class, 'create'])->name('reportes.create');
+    Route::get('/reporte/{publicacion_id?}', [ReporteController::class, 'create'])->name('reporte'); // Alias compatible con enlaces existentes
+    Route::post('/reportes', [ReporteController::class, 'store'])->name('reportes.store');
 
-    Route::get('/admin', [\App\Http\Controllers\ReporteController::class, 'admin'])->name('admin');
-    Route::post('/admin/reportes/{id}/resolver', [\App\Http\Controllers\ReporteController::class, 'resolver'])->name('reportes.resolver');
-    Route::post('/admin/reportes/{id}/descartar', [\App\Http\Controllers\ReporteController::class, 'descartar'])->name('reportes.descartar');
+    // Rutas del panel de administración de reportes
+    Route::prefix('admin')->group(function () {
+        Route::get('/', [ReporteController::class, 'admin'])->name('admin');
+        Route::post('/reportes/{id}/resolver', [ReporteController::class, 'resolver'])->name('reportes.resolver');
+        Route::post('/reportes/{id}/descartar', [ReporteController::class, 'descartar'])->name('reportes.descartar');
+    });
 });
 
 // Ventas y aportaciones económicas

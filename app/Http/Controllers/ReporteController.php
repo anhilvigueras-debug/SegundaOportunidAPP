@@ -8,11 +8,13 @@ use App\Models\Publicacion;
 
 class ReporteController extends Controller
 {
-    // Mostrar formulario para reportar una publicación (Parte A)
-    public function create($publicacion_id)
+    // Mostrar formulario para reportar una publicación (con o sin ID en la ruta)
+    public function create($publicacion_id = null)
     {
-        $publicacion = Publicacion::findOrFail($publicacion_id);
-        return view('reportes.create', compact('publicacion'));
+        $publicacion = $publicacion_id ? Publicacion::findOrFail($publicacion_id) : null;
+        $publicaciones = Publicacion::orderBy('titulo')->get();
+
+        return view('reportes.create', compact('publicacion', 'publicaciones'));
     }
 
     // Guardar el reporte en la BD (Parte A)
@@ -31,7 +33,7 @@ class ReporteController extends Controller
             'descripcion' => $request->descripcion,
         ]);
 
-        return redirect('/')->with('success', 'Reporte enviado con éxito. El equipo de moderación lo revisará.');
+        return redirect('/publicaciones')->with('success', 'Reporte enviado con éxito. El equipo de moderación lo revisará.');
     }
 
     // Panel de administración para ver reportes pendientes (Parte B)
