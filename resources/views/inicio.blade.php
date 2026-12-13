@@ -3,13 +3,94 @@
 @section('titulo', 'SegundaOportunidAPP - Inicio')
 
 @section('contenido')
+    <!-- Hero Principal Motivacional -->
     <section class="container mb-5">
-        <div class="p-4 p-md-5 bg-white border-0 rounded-4 shadow-sm text-center text-md-start">
-            <h1 class="titulo-principal mb-2">Bienvenido a SegundaOportunidAPP</h1>
-            <p class="texto-normal text-muted mb-0">Dándole una segunda vida a los objetos y apoyando a la comunidad.</p>
+        <div class="p-4 p-md-5 bg-white border-0 rounded-4 shadow-sm">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-8 text-center text-lg-start">
+                    <span class="badge rounded-pill px-3 py-2 mb-3 text-white" style="background-color: var(--color-menu);">
+                        🌱 Economía Circular y Apoyo Comunitario
+                    </span>
+                    <h1 class="titulo-principal mb-3">Dale una segunda vida a lo que ya no usas y ayuda a tu comunidad</h1>
+                    <p class="texto-normal text-muted mb-4">
+                        En <strong>SegundaOportunidAPP</strong> conectamos personas que desean donar o vender artículos en buen estado con quienes más los necesitan. Fácil, seguro y cerca de ti.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2">
+                        <a href="{{ route('publicaciones.index') }}" class="btn btn-primary btn-lg rounded-pill px-4 texto-secundario fw-bold">
+                            Explorar Catálogo
+                        </a>
+                        @auth
+                            <a href="{{ route('publicaciones.create') }}" class="btn btn-outline-secondary btn-lg rounded-pill px-4 texto-secundario fw-bold">
+                                + Publicar o Donar ahora
+                            </a>
+                        @else
+                            <a href="{{ route('registro') }}" class="btn btn-outline-secondary btn-lg rounded-pill px-4 texto-secundario fw-bold">
+                                Únete Gratis
+                            </a>
+                        @endauth
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="p-4 rounded-4 text-center" style="background-color: #f8f9fa;">
+                        <p class="fw-bold text-uppercase small text-muted mb-3">Impacto de nuestra comunidad</p>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="p-3 bg-white rounded-3 shadow-sm">
+                                    <h3 class="fw-bold mb-0 text-primary">+120</h3>
+                                    <small class="text-muted">Objetos reutilizados</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-white rounded-3 shadow-sm">
+                                    <h3 class="fw-bold mb-0 text-success">100%</h3>
+                                    <small class="text-muted">Apoyo local</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- Sección Motivacional: Beneficios y Cómo Funciona -->
+    <section class="container mb-5" aria-label="¿Por qué participar?">
+        <div class="text-center mb-4">
+            <h2 class="subtitulo mb-1">¿Por qué usar SegundaOportunidAPP?</h2>
+            <p class="texto-secundario text-muted">Cada artículo compartido genera un cambio real en tu entorno</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center bg-white">
+                    <div class="fs-1 mb-2">🤝</div>
+                    <h3 class="encabezado mb-2">Ayuda Directa</h3>
+                    <p class="texto-secundario text-muted mb-0">
+                        Dona libros, ropa, muebles o herramientas a familias y estudiantes de tu ciudad sin intermediarios.
+                    </p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center bg-white">
+                    <div class="fs-1 mb-2">💰</div>
+                    <h3 class="encabezado mb-2">Ahorra y Emprende</h3>
+                    <p class="texto-secundario text-muted mb-0">
+                        Encuentra artículos en excelente estado a precios accesibles o vende lo que ya no utilizas en casa.
+                    </p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center bg-white">
+                    <div class="fs-1 mb-2">🌍</div>
+                    <h3 class="encabezado mb-2">Cuida el Planeta</h3>
+                    <p class="texto-secundario text-muted mb-0">
+                        Prolongar la vida útil de los objetos reduce residuos y fomenta un consumo responsable y sostenible.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrusel de Artículos Destacados -->
     <section class="container mb-5" aria-label="Artículos destacados">
         <h2 class="subtitulo mb-3">Artículos destacados</h2>
         <div class="card border-0 shadow-sm overflow-hidden rounded-4">
@@ -54,135 +135,16 @@
         </div>
     </section>
 
-    <section class="container mb-5" aria-label="Catálogo de artículos">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
-            <div>
-                <h2 class="subtitulo mb-0">Catálogo</h2>
-            </div>
-
-            <div class="d-flex align-items-center gap-2" style="max-width: 250px;">
-                <label for="estado" class="form-label mb-0 texto-secundario fw-bold">Estado:</label>
-                <select id="estado" class="form-select rounded-3 shadow-sm border-0">
-                    <option value="finalizado">Finalizado</option>
-                    <option value="entregado">Entregado</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="mb-4">
-            <label for="buscarArticulo" class="form-label mb-2 texto-secundario fw-bold">
-                Buscar artículo:
-            </label>
-            <input type="text" 
-                   id="buscarArticulo"
-                   class="form-control rounded-3 shadow-sm"
-                   placeholder="Escribe el nombre del artículo que deseas buscar...">
-        </div>
-
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-            <div class="col">
-                <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
-                    <img src="{{ asset('img/bici2.jpg') }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Bicicleta de montaña" loading="lazy">
-                    <div class="card-body d-flex flex-column p-3">
-                        <h3 class="encabezado mb-2">Bicicleta de montaña</h3>
-                        <p class="texto-secundario text-muted flex-grow-1 mb-2">Rodada 26, en buen estado.</p>
-                        <div class="d-flex gap-1 mb-3">
-                            <span class="badge bg-secondary">Finalizado</span>
-                            <span class="badge bg-success">Venta</span>
-                        </div>
-                        <button type="button" 
-                                class="btn btn-primary w-100 rounded-pill texto-secundario btn-modal-detalle" 
-                                data-titulo="Bicicleta de montaña"
-                                data-descripcion="Rodada 26, en buen estado."
-                                data-imagen="{{ asset('img/bici2.jpg') }}"
-                                data-precio="$1,500.00"
-                                data-ubicacion="Pachuca de Soto y Mineral de la Reforma, Hidalgo."
-                                data-vendedor="Alexander"
-                                data-telefono="772 123 4567"
-                                data-correo="alexander@gmail.com">
-                            Ver detalle
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
-                    <img src="{{ asset('img/libros2.jpg') }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Colección de libros" loading="lazy">
-                    <div class="card-body d-flex flex-column p-3">
-                        <h3 class="encabezado mb-2">Colección de libros</h3>
-                        <p class="texto-secundario text-muted flex-grow-1 mb-2">10 libros de literatura variada.</p>
-                        <div class="d-flex gap-1 mb-3">
-                            <span class="badge bg-info text-dark">Donación</span>
-                            <span class="badge bg-secondary">Finalizado</span>
-                        </div>
-                        <button type="button" 
-                                class="btn btn-primary w-100 rounded-pill texto-secundario btn-modal-detalle" 
-                                data-titulo="Colección de libros"
-                                data-descripcion="10 libros de literatura variada."
-                                data-imagen="{{ asset('img/libros2.jpg') }}"
-                                data-precio="Gratis"
-                                data-ubicacion="Colonia Centro, Pachuca de Soto, Hidalgo."
-                                data-vendedor="Mariana"
-                                data-telefono="771 765 4321"
-                                data-correo="mariana.lopez@example.com">
-                            Ver detalle
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
-                    <img src="{{ asset('img/silla2.jpg') }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Silla de oficina" loading="lazy">
-                    <div class="card-body d-flex flex-column p-3">
-                        <h3 class="encabezado mb-2">Silla de oficina</h3>
-                        <p class="texto-secundario text-muted flex-grow-1 mb-2">Ergonómica, con ruedas.</p>
-                        <div class="d-flex gap-1 mb-3">
-                            <span class="badge bg-success">Venta</span>
-                            <span class="badge bg-secondary">Finalizado</span>
-                        </div>
-                        <button type="button" 
-                                class="btn btn-primary w-100 rounded-pill texto-secundario btn-modal-detalle" 
-                                data-titulo="Silla de oficina"
-                                data-descripcion="Ergonómica, con ruedas."
-                                data-imagen="{{ asset('img/silla2.jpg') }}"
-                                data-precio="$800.00"
-                                data-ubicacion="Colonia Doctores, Pachuca de Soto, Hidalgo."
-                                data-vendedor="Carlos"
-                                data-telefono="771 987 6543"
-                                data-correo="carlos.ramirez@example.com">
-                            Ver detalle
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
-                    <img src="{{ asset('img/lamp1.jpg') }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Lámpara de escritorio" loading="lazy">
-                    <div class="card-body d-flex flex-column p-3">
-                        <h3 class="encabezado mb-2">Lámpara de escritorio</h3>
-                        <p class="texto-secundario text-muted flex-grow-1 mb-2">Funciona perfecto, luz cálida.</p>
-                        <div class="d-flex gap-1 mb-3">
-                            <span class="badge bg-info text-dark">Donación</span>
-                            <span class="badge bg-secondary">Finalizado</span>
-                        </div>
-                        <button type="button" 
-                                class="btn btn-primary w-100 rounded-pill texto-secundario btn-modal-detalle" 
-                                data-titulo="Lámpara de escritorio"
-                                data-descripcion="Funciona perfecto, luz cálida."
-                                data-imagen="{{ asset('img/lamp1.jpg') }}"
-                                data-precio="Gratis"
-                                data-ubicacion="Colonia Periodistas, Pachuca de Soto, Hidalgo."
-                                data-vendedor="Fernanda"
-                                data-telefono="771 456 7890"
-                                data-correo="fernanda.torres@example.com">
-                            Ver detalle
-                        </button>
-                    </div>
-                </div>
-            </div>
+    <!-- Banner Final de Llamado a la Acción -->
+    <section class="container mb-4">
+        <div class="p-4 p-md-5 rounded-4 text-white text-center shadow-sm" style="background-color: var(--color-menu);">
+            <h2 class="subtitulo text-white mb-2">¿Tienes algo en casa que ya no utilizas?</h2>
+            <p class="texto-normal text-white-50 mb-4">
+                Publícalo en menos de un minuto. Para alguien más puede ser justo lo que estaba buscando.
+            </p>
+            <a href="{{ route('publicaciones.create') }}" class="btn btn-light btn-lg rounded-pill px-4 fw-bold texto-secundario">
+                Publicar un artículo ahora
+            </a>
         </div>
     </section>
 @endsection
