@@ -16,21 +16,25 @@
 
     <header class="sticky-top shadow-sm" style="background-color: var(--color-menu);">
         <nav class="navbar navbar-expand-lg navbar-dark container py-2">
+            <!-- Marca y Logo -->
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{{ route('inicio') }}">
                 <img src="{{ asset('img/logo.jpeg') }}" alt="Logo de SegundaOportunidAPP" height="40"
                     class="rounded-circle">
                 <span>SegundaOportunidAPP</span>
             </a>
 
-            <button id="btn-tema" class="btn btn-outline-light btn-sm ms-3" type="button">🌙 Tema Oscuro</button>
+            <!-- Botón Tema Oscuro -->
+            <button id="btn-tema" class="btn btn-outline-light btn-sm ms-2 ms-lg-3" type="button">🌙 Tema Oscuro</button>
 
+            <!-- Botón Sándwich para móvil -->
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav align-items-lg-center gap-1 mt-3 mt-lg-0">
+                <ul class="navbar-nav align-items-lg-center gap-2 mt-3 mt-lg-0">
+                    <!-- Enlaces principales visibles -->
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('inicio') ? 'active fw-bold' : '' }}"
                             href="{{ route('inicio') }}">Inicio</a>
@@ -40,40 +44,65 @@
                             href="{{ route('publicaciones.index') }}">Catálogo</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('nosotros') ? 'active fw-bold' : '' }}"
-                            href="{{ route('nosotros') }}">Nosotros</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('servicios') ? 'active fw-bold' : '' }}"
-                            href="{{ route('servicios') }}">Servicios</a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('donaciones') ? 'active fw-bold' : '' }}"
                             href="{{ route('donaciones') }}">Donaciones</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('contacto') ? 'active fw-bold' : '' }}"
-                            href="{{ route('contacto') }}">Contacto</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('reporte') ? 'active fw-bold' : '' }}"
-                            href="{{ route('reporte') }}">Reportar problema</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('mensaje') ? 'active fw-bold' : '' }}"
-                            href="{{ route('mensajes.index') }}">mensajes</a>
+
+                    <!-- Menú Sándwich Desplegable con el resto de secciones -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-inline-flex align-items-center gap-1 px-3 py-1 rounded-pill border border-light border-opacity-50 text-white"
+                            href="#" id="menuSandwichDropdown" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <span class="navbar-toggler-icon" style="width: 1.1em; height: 1.1em;"></span>
+                            <span>Más</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-2"
+                            aria-labelledby="menuSandwichDropdown">
+                            <li>
+                                <h6 class="dropdown-header text-uppercase small fw-bold">Actividad</h6>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {{ request()->routeIs('mensajes.*') ? 'active' : '' }}"
+                                    href="{{ route('mensajes.index') }}">Mensajes</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {{ request()->routeIs('ventas.*') ? 'active' : '' }}"
+                                    href="{{ route('ventas.index') }}">Ventas</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {{ request()->routeIs('aportaciones.create') ? 'active' : '' }}"
+                                    href="{{ route('aportaciones.create') }}">Aportar</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {{ request()->routeIs('aportaciones.index') ? 'active' : '' }}"
+                                    href="{{ route('aportaciones.index') }}">Aportaciones</a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <h6 class="dropdown-header text-uppercase small fw-bold">Información y Soporte</h6>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {{ request()->routeIs('nosotros') ? 'active' : '' }}"
+                                    href="{{ route('nosotros') }}">Nosotros</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {{ request()->routeIs('servicios') ? 'active' : '' }}"
+                                    href="{{ route('servicios') }}">Servicios</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {{ request()->routeIs('contacto') ? 'active' : '' }}"
+                                    href="{{ route('contacto') }}">Contacto</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-danger {{ request()->routeIs('reporte') ? 'active fw-bold' : '' }}"
+                                    href="{{ route('reporte') }}">Reportar problema</a>
+                            </li>
+                        </ul>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('ventas.index') }}">Ventas</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('aportaciones.create') }}">Aportar</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('aportaciones.index') }}">Aportaciones</a>
-                    </li>
-
+                    <!-- Sesión de usuario -->
                     @guest
                         <li class="nav-item ms-lg-2">
                             <a class="btn btn-outline-light btn-sm px-3 rounded-pill texto-secundario"
