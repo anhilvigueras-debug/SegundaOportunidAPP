@@ -82,8 +82,10 @@
                                 <div class="btn-group">
                                     <a href="{{ route('publicaciones.show', $publicacion['id']) }}"
                                         class="btn btn-sm btn-outline-primary rounded-start-pill">Ver</a>
+                                    @if (auth()->check() && auth()->id() === $publicacion->user_id)
                                     <a href="{{ route('publicaciones.edit', $publicacion['id']) }}"
                                         class="btn btn-sm btn-outline-secondary">Editar</a>
+                                    @endif
                                 </div>
                             </div>
 

@@ -16,7 +16,7 @@ class PublicacionController extends Controller implements HasMiddleware
     public static function middleware(): array
     {
         return [
-            new Middleware('auth', only: ['create', 'store', 'edit', 'update', 'destroy', 'finalizar']),
+            new Middleware('auth', only: ['create', 'store', 'edit', 'update', 'destroy', 'finalizar', 'compra']),
         ];
     }
 
@@ -82,6 +82,21 @@ class PublicacionController extends Controller implements HasMiddleware
         }
 
         return view('publicaciones.edit', compact('publicacion'));
+    }
+
+    public function compra(Publicacion $publicacion)
+    {
+        abort_if($publicacion->user_id === Auth::id(), 403);
+        abort_unless($publicacion->disponible && $publicacion->tipo === 'Venta'
+            && $publicacion->precio > 0 && ! $publicacion->venta()->exists(), 404);
+
+        $puntos = (int) config('transacciones.comision_puntos_base');
+        abort_if($puntos < 0 || $puntos > 10000, 500);
+        [$pesos, $centavos] = explode('.', $publicacion->precio);
+        $total = ((int) $pesos * 100) + (int) $centavos;
+        $comision = intdiv(($total * $puntos) + 5000, 10000);
+
+        return view('publicaciones.compra', compact('publicacion', 'total', 'comision', 'puntos'));
     }
 
     public function update(UpdatePublicacionRequest $request, $id)

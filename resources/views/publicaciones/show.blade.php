@@ -40,16 +40,18 @@
                             @if($publicacion->user?->ciudad)
                                 <p class="mb-1"><strong>Ciudad:</strong> {{ $publicacion->user->ciudad }}</p>
                             @endif
-                            @if($publicacion->user?->telefono)
-                                <p class="mb-0"><strong>Teléfono de contacto:</strong> {{ $publicacion->user->telefono }}</p>
-                            @endif
                         </div>
                     <hr class="my-4">
+
+                    @if ($publicacion->tipo === 'Venta' && $publicacion->disponible && $publicacion->precio > 0 && ! $publicacion->venta()->exists() && (! auth()->check() || auth()->id() !== $publicacion->user_id))
+                        <a href="{{ route('publicaciones.compra', $publicacion) }}" class="btn btn-primary rounded-pill px-4 mb-3">Ver compra</a>
+                    @endif
 
                     <div class="d-flex justify-content-between align-items-center">
                         <a href="{{ route('publicaciones.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
                             ← Volver al catálogo
                         </a>
+                        @if (auth()->check() && auth()->id() === $publicacion->user_id)
                         <div class="d-flex gap-2">
                             <a href="{{ route('publicaciones.edit', $publicacion['id']) }}" class="btn btn-warning text-white rounded-pill px-4">
                                 Editar
@@ -60,6 +62,7 @@
                                 <button type="submit" class="btn btn-danger rounded-pill px-4">Eliminar</button>
                             </form>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>

@@ -2,13 +2,16 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Publicacion;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdatePublicacionRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        $publicacion = Publicacion::findOrFail($this->route('publicacion'));
+
+        return $this->user() !== null && $publicacion->user_id === $this->user()->id;
     }
 
     public function rules(): array

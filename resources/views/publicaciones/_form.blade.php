@@ -42,13 +42,34 @@
         <label for="precio" class="form-label">Precio ($ MXN)</label>
         <input type="number" step="0.01" min="0" name="precio" id="precio"
             aria-describedby="precio-ayuda" class="form-control @error('precio') is-invalid @enderror"
-            value="{{ old('precio', $p->precio ?? 0) }}">
+            value="{{ $tipoActual === 'Donacion' ? '0.00' : old('precio', $p->precio ?? '') }}"
+            @disabled($tipoActual === 'Donacion') @required($tipoActual === 'Venta')>
         @error('precio')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
-        <p id="precio-ayuda" class="texto-secundario edicion-nota">Para donaciones, indica $0.00.</p>
+        <p id="precio-ayuda" class="texto-secundario edicion-nota">Las donaciones tienen un precio de $0.00.</p>
     </div>
 </div>
+
+<script>
+    (() => {
+        const tipo = document.getElementById('tipo');
+        const precio = document.getElementById('precio');
+        let precioVenta = tipo.value === 'Venta' ? precio.value : '';
+
+        tipo.addEventListener('change', () => {
+            const esDonacion = tipo.value === 'Donacion';
+            if (esDonacion) {
+                precioVenta = precio.value;
+                precio.value = '0.00';
+            } else {
+                precio.value = precioVenta;
+            }
+            precio.disabled = esDonacion;
+            precio.required = !esDonacion;
+        });
+    })();
+</script>
 
 <div class="mb-3">
     <label for="categoria" class="form-label">Categoría *</label>
