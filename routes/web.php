@@ -27,7 +27,9 @@ Route::middleware('auth')->group(function () {
 });
 
 // Luis y Anhil (CRUD Publicaciones dinámico en BD)
-Route::resource('publicaciones', PublicacionController::class);
+Route::resource('publicaciones', PublicacionController::class)->parameters(['publicaciones' => 'publicacion']);
+Route::get('/publicaciones/{publicacion}/compra', [PublicacionController::class, 'compra'])
+    ->name('publicaciones.compra');
 Route::patch('/publicaciones/{publicacion}/finalizar', [PublicacionController::class, 'finalizar'])
     ->middleware('auth')
     ->name('publicaciones.finalizar');
