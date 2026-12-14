@@ -75,4 +75,19 @@ class VentaController extends Controller
 
         return redirect()->route('ventas.index')->with('success', 'Registro de venta eliminado.');
     }
+
+    public function regalias(): View
+    {
+        $this->autorizarAdmin();
+
+        $ventas = Venta::with('publicacion')->latest()->get();
+
+        $porcentaje = 0.10;
+        $totalVentas = $ventas->sum(function ($venta) {
+            return (float) ($venta->monto ?? $venta->precio ?? $venta->total ?? ($venta->publicacion->precio ?? 0));
+        });
+        $totalRegalias = $totalVentas * $porcentaje;
+
+        return view('ventas.regalias', compact('ventas', 'totalVentas', 'totalRegalias', 'porcentaje'));
+    }
 }

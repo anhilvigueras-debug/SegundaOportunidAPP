@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicacionController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\VentaController;
+use App\Http\Controllers\AportacionController;
 
 // Vista principal
 Route::view('/', 'inicio')->name('inicio');
@@ -54,7 +56,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/mensajes/iniciar/{publicacion_id}', [App\Http\Controllers\MensajeController::class, 'iniciar'])->name('mensajes.iniciar');
     Route::get('/mensajes/{conversacion_id}', [App\Http\Controllers\MensajeController::class, 'show'])->name('mensajes.show');
     Route::post('/mensajes/{conversacion_id}/enviar', [App\Http\Controllers\MensajeController::class, 'enviar'])->name('mensajes.enviar');
-Route::delete('/mensajes/mensaje/{id}', [App\Http\Controllers\MensajeController::class, 'eliminarMensaje'])->name('mensajes.eliminar');
+    Route::delete('/mensajes/mensaje/{id}', [App\Http\Controllers\MensajeController::class, 'eliminarMensaje'])->name('mensajes.eliminar');
     Route::patch('/mensajes/{conversacion_id}/ocultar', [App\Http\Controllers\MensajeController::class, 'ocultar'])->name('mensajes.ocultar');
 });
 
@@ -91,26 +93,23 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/reporte/{publicacion_id?}', [ReporteController::class, 'create'])->name('reporte'); // Alias compatible con enlaces existentes
     Route::post('/reportes', [ReporteController::class, 'store'])->name('reportes.store');
 
-    // Rutas del panel de administración de reportes
+    // Rutas del panel de administración
     Route::prefix('admin')->group(function () {
         Route::get('/reportes', [ReporteController::class, 'admin'])->name('reportes.admin');
         Route::post('/reportes/{id}/resolver', [ReporteController::class, 'resolver'])->name('reportes.resolver');
         Route::post('/reportes/{id}/descartar', [ReporteController::class, 'descartar'])->name('reportes.descartar');
 
-        Route::get('/regalias', function () {
-            abort_unless(auth()->check() && auth()->user()->es_admin, 403, 'Acceso exclusivo para administradores.');
-            return view('ventas.regalias');
-        })->name('admin.regalias');
+        Route::get('/regalias', [VentaController::class, 'regalias'])->name('admin.regalias');
     });
 });
 
 // Ventas y aportaciones económicas
-Route::resource('ventas', \App\Http\Controllers\VentaController::class);
+Route::resource('ventas', VentaController::class);
 
 Route::get(
     'aportaciones/{aportacion}/comprobante',
-    [\App\Http\Controllers\AportacionController::class, 'comprobante']
+    [AportacionController::class, 'comprobante']
 )->name('aportaciones.comprobante');
 
-Route::resource('aportaciones', \App\Http\Controllers\AportacionController::class)
+Route::resource('aportaciones', AportacionController::class)
     ->parameters(['aportaciones' => 'aportacion']);
