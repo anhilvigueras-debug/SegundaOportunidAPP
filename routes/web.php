@@ -28,8 +28,22 @@ Route::middleware('auth')->group(function () {
 
 // Luis y Anhil (CRUD Publicaciones dinámico en BD)
 Route::resource('publicaciones', PublicacionController::class)->parameters(['publicaciones' => 'publicacion']);
+
+// Flujo de pago previo para Ventas
 Route::get('/publicaciones/{publicacion}/compra', [PublicacionController::class, 'compra'])
     ->name('publicaciones.compra');
+Route::post('/publicaciones/{publicacion}/compra', [PublicacionController::class, 'procesarCompra'])
+    ->middleware('auth')
+    ->name('publicaciones.procesarCompra');
+
+// Flujo de pago de comisión previo para Donaciones
+Route::get('/publicaciones/{publicacion}/donacion', [PublicacionController::class, 'donacion'])
+    ->middleware('auth')
+    ->name('publicaciones.donacion');
+Route::post('/publicaciones/{publicacion}/donacion', [PublicacionController::class, 'procesarDonacion'])
+    ->middleware('auth')
+    ->name('publicaciones.procesarDonacion');
+
 Route::patch('/publicaciones/{publicacion}/finalizar', [PublicacionController::class, 'finalizar'])
     ->middleware('auth')
     ->name('publicaciones.finalizar');
@@ -46,6 +60,29 @@ Route::delete('/mensajes/mensaje/{id}', [App\Http\Controllers\MensajeController:
 
 // (Transacciones y Donaciones)
 Route::view('/donaciones', 'transacciones.donaciones')->name('donaciones');
+Route::post('/donaciones', function (\Illuminate\Http\Request $request) {
+    $datos = $request->validate([
+        'nombre' => 'required|string|max:120',
+        'correo' => 'required|email|max:120',
+        'monto' => 'required|numeric|min:1',
+    ]);
+
+    $referencia = 'DON-DIR-' . random_int(1000, 9999);
+    $texto = "COMPROBANTE DE DONACIÓN DIRECTA\nReferencia: {$referencia}\nDonante: {$datos['nombre']}\nMonto: \${$datos['monto']} MXN\nFecha: " . now()->format('d/m/Y H:i');
+
+    $aportacion = \App\Models\Aportacion::create([
+        'nombre' => $datos['nombre'],
+        'correo' => $datos['correo'],
+        'monto' => number_format((float) $datos['monto'], 2, '.', ''),
+        'referencia' => $referencia,
+        'comprobante_nombre' => strtolower($referencia) . '.txt',
+        'comprobante_tipo' => 'text/plain',
+        'comprobante_contenido' => base64_encode($texto),
+    ]);
+
+    return redirect()->route('aportaciones.show', $aportacion)
+        ->with('success', '¡Gracias! Tu donación se registró correctamente y se generó tu comprobante.');
+})->name('donaciones.store');
 
 // Diego (Reportes y Admin)
 Route::middleware(['auth'])->group(function () {
@@ -56,9 +93,14 @@ Route::middleware(['auth'])->group(function () {
 
     // Rutas del panel de administración de reportes
     Route::prefix('admin')->group(function () {
-        Route::get('/', [ReporteController::class, 'admin'])->name('admin');
+        Route::get('/reportes', [ReporteController::class, 'admin'])->name('reportes.admin');
         Route::post('/reportes/{id}/resolver', [ReporteController::class, 'resolver'])->name('reportes.resolver');
         Route::post('/reportes/{id}/descartar', [ReporteController::class, 'descartar'])->name('reportes.descartar');
+
+        Route::get('/regalias', function () {
+            abort_unless(auth()->check() && auth()->user()->es_admin, 403, 'Acceso exclusivo para administradores.');
+            return view('ventas.regalias');
+        })->name('admin.regalias');
     });
 });
 

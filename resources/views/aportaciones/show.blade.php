@@ -16,10 +16,12 @@
         </dl>
         <div class="transacciones__acciones">
             <a class="btn btn-outline-secondary" href="{{ route('aportaciones.index') }}">Volver</a>
-            <a class="btn btn-primary" href="{{ route('aportaciones.edit', $aportacion) }}">Editar</a>
-            <form method="POST" action="{{ route('aportaciones.destroy', $aportacion) }}" data-confirmar="¿Eliminar la aportación y su comprobante?">
-                @csrf @method('DELETE')<button class="btn btn-outline-danger" type="submit">Eliminar</button>
-            </form>
+            @if(auth()->check() && auth()->user()->es_admin)
+                <a class="btn btn-primary" href="{{ route('aportaciones.edit', $aportacion) }}">Editar</a>
+                <form method="POST" action="{{ route('aportaciones.destroy', $aportacion) }}" data-confirmar="¿Eliminar la aportación y su comprobante?">
+                    @csrf @method('DELETE')<button class="btn btn-outline-danger" type="submit">Eliminar</button>
+                </form>
+            @endif
         </div>
     </article></div>
 </div>

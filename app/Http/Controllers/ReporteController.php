@@ -8,6 +8,11 @@ use App\Models\Publicacion;
 
 class ReporteController extends Controller
 {
+    private function autorizarAdmin(): void
+    {
+        abort_unless(auth()->check() && auth()->user()->es_admin, 403, 'Acceso exclusivo para administradores.');
+    }
+
     // Mostrar formulario para reportar una publicación (con o sin ID en la ruta)
     public function create($publicacion_id = null)
     {
@@ -39,6 +44,8 @@ class ReporteController extends Controller
     // Panel de administración para ver reportes pendientes (Parte B)
     public function admin()
     {
+        $this->autorizarAdmin();
+
         $reportes = Reporte::with(['publicacion', 'user'])
             ->where('estado', 'pendiente')
             ->latest()
@@ -50,6 +57,8 @@ class ReporteController extends Controller
     // Dar de baja la publicación reportada y marcar reporte como revisado (Parte B)
     public function resolver($id)
     {
+        $this->autorizarAdmin();
+
         $reporte = Reporte::findOrFail($id);
 
         if ($reporte->publicacion) {
@@ -65,6 +74,8 @@ class ReporteController extends Controller
     // Descartar reporte sin borrar la publicación (Parte B)
     public function descartar($id)
     {
+        $this->autorizarAdmin();
+
         $reporte = Reporte::findOrFail($id);
         $reporte->estado = 'revisado';
         $reporte->save();

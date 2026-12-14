@@ -43,9 +43,18 @@
                         </div>
                     <hr class="my-4">
 
-                    @if ($publicacion->tipo === 'Venta' && $publicacion->disponible && $publicacion->precio > 0 && ! $publicacion->venta()->exists() && (! auth()->check() || auth()->id() !== $publicacion->user_id))
-                        <a href="{{ route('publicaciones.compra', $publicacion) }}" class="btn btn-primary rounded-pill px-4 mb-3">Ver compra</a>
+                    @if ($publicacion->disponible && (! auth()->check() || auth()->id() !== $publicacion->user_id))
+                        @if ($publicacion->tipo === 'Venta' && $publicacion->precio > 0 && ! $publicacion->venta()->exists())
+                             <a href="{{ route('publicaciones.compra', $publicacion) }}" class="btn btn-primary rounded-pill px-4 mb-3 fw-bold">
+                                 Comprar artículo (${{ number_format($publicacion->precio, 2) }} MXN)
+                             </a>
+                        @elseif ($publicacion->tipo === 'Donacion')
+                            <a href="{{ route('publicaciones.donacion', $publicacion) }}" class="btn btn-success rounded-pill px-4 mb-3 fw-bold">
+                                Solicitar donación
+                            </a>
+                        @endif
                     @endif
+                
 
                     <div class="d-flex justify-content-between align-items-center">
                         <a href="{{ route('publicaciones.index') }}" class="btn btn-outline-secondary rounded-pill px-4">

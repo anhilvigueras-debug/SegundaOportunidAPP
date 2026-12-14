@@ -91,7 +91,7 @@
                                 <a class="dropdown-item {{ request()->routeIs('servicios') ? 'active' : '' }}"
                                     href="{{ route('servicios') }}">Servicios</a>
                             </li>
-                            <li>
+                           <li>
                                 <a class="dropdown-item {{ request()->routeIs('contacto') ? 'active' : '' }}"
                                     href="{{ route('contacto') }}">Contacto</a>
                             </li>
@@ -99,8 +99,25 @@
                                 <a class="dropdown-item text-danger {{ request()->routeIs('reporte') ? 'active fw-bold' : '' }}"
                                     href="{{ route('reporte') }}">Reportar problema</a>
                             </li>
+                            @if(auth()->check() && auth()->user()->es_admin)
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <h6 class="dropdown-header text-uppercase small fw-bold">Administración</h6>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item {{ request()->routeIs('reportes.admin') ? 'active fw-bold' : '' }}"
+                                        href="{{ route('reportes.admin') }}">Panel de Reportes</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item {{ request()->routeIs('admin.regalias') ? 'active fw-bold' : '' }}"
+                                        href="{{ route('admin.regalias') }}">Ventas y Regalías</a>
+                                </li>
+                            @endif
                         </ul>
                     </li>
+                       
 
                     <!-- Sesión de usuario -->
                     @guest
