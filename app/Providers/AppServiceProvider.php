@@ -25,9 +25,15 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
 
-            if (Schema::hasTable('users')) {
-                User::where('email', 'viguerasmendozaanhil@gmail.com')
-                    ->update(['es_admin' => true]);
+            if (!$this->app->runningInConsole()) {
+                try {
+                    if (Schema::hasTable('users')) {
+                        User::where('email', 'viguerasmendozaanhil@gmail.com')
+                            ->update(['es_admin' => true]);
+                    }
+                } catch (\Throwable $e) {
+                    // Evita fallos si la base de datos aún no está disponible
+                }
             }
         }
     }
